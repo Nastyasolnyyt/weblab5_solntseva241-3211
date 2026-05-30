@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Статистика посещения страниц</h2>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>№</th>
+        <th>Страница</th>
+        <th>Количество посещений</th>
+    </tr>
+    {% for row in stats %}
+    <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ row.path }}</td>
+        <td>{{ row.count }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<br>
+<a href="{{ url_for('reports.export_pages_csv') }}">
+    <button>Экспорт в CSV</button>
+</a>
+<br><br>
+<a href="{{ url_for('reports.logs') }}">← К журналу</a>
+{% endblock %}

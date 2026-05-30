@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Журнал посещений</h2>
+
+{% if current_user.role.name == 'Администратор' %}
+    <div style="margin-bottom: 20px;">
+        <a href="{{ url_for('reports.stats_pages') }}">Статистика по страницам</a> | 
+        <a href="{{ url_for('reports.stats_users') }}">Статистика по пользователям</a>
+    </div>
+{% endif %}
+
+<table border="1" cellpadding="5">
+    <thead>
+        <tr>
+            <th>№</th>
+            <th>Пользователь</th>
+            <th>Страница</th>
+            <th>Дата</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for log in pagination.items %}
+        <tr>
+            <td>{{ (pagination.page - 1) * pagination.per_page + loop.index }}</td>
+            <td>{{ log.user.get_full_name() if log.user else "Неаутентифицированный пользователь" }}</td>
+            <td>{{ log.path }}</td>
+            <td>{{ log.created_at.strftime('%d.%m.%Y %H:%M:%S') }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div style="margin-top: 20px;">
+    {% for p in pagination.iter_pages() %}
+        {% if p %}
+            <a href="{{ url_for('reports.logs', page=p) }}" style="margin-right: 5px; {{ 'font-weight:bold;' if p == pagination.page else '' }}">{{ p }}</a>
+        {% else %}
+            ...
+        {% endif %}
+    {% endfor %}
+</div>
+{% endblock %}

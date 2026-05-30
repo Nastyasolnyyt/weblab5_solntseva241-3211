@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% from "macros.html" import render_user_form %}
+{% block title %}Редактирование пользователя{% endblock %}
+{% block content %}
+<h2>Редактирование: {{ user.get_full_name() }}</h2>
+{{ render_user_form(user=user, roles=roles, errors=errors, is_edit=True) }}
+<br><a href="{{ url_for('index') }}">← Отмена</a>
+{% endblock %}
